@@ -1,0 +1,344 @@
+<calculator> <utility>
+            <id><![CDATA[22]]></id>
+                    <layout_preference><![CDATA[0]]></layout_preference>
+                    <reset_button><![CDATA[0]]></reset_button>
+                    <info_img><![CDATA[0]]></info_img>
+                    <pdf_orientation><![CDATA[0]]></pdf_orientation>
+                    <front_email><![CDATA[0]]></front_email>
+                    <front_excel><![CDATA[0]]></front_excel>
+                    <front_pdf><![CDATA[0]]></front_pdf>
+                    <calculateonfly><![CDATA[0]]></calculateonfly>
+                    <resultpopup><![CDATA[0]]></resultpopup>
+                    <up_prefix><![CDATA[0]]></up_prefix>
+                    <vm_product_type><![CDATA[0]]></vm_product_type>
+                    <up_maxuploadfiles><![CDATA[100]]></up_maxuploadfiles>
+                    <up_filesize><![CDATA[8]]></up_filesize>
+                    <popupwidth><![CDATA[250]]></popupwidth>
+                    <name><![CDATA[Loan Repayment Charts]]></name>
+                    <thousand_number_format><![CDATA[,]]></thousand_number_format>
+                    <decimal_number_format><![CDATA[.]]></decimal_number_format>
+                    <date_frontend_format><![CDATA[%d-%m-%Y]]></date_frontend_format>
+                    <sendemailform><![CDATA[]]></sendemailform>
+                    <up_extensions><![CDATA[]]></up_extensions>
+                    <up_mimetypes><![CDATA[]]></up_mimetypes>
+                    <up_folder><![CDATA[]]></up_folder>
+                    <info><![CDATA[]]></info>
+                    <code><![CDATA[// No PHP needed: the workbook does the maths and feeds the charts.
+]]></code>
+                    <preformhtml><![CDATA[]]></preformhtml>
+                    <precalcprint><![CDATA[]]></precalcprint>
+                    <poscalcprint><![CDATA[]]></poscalcprint>
+                    <layout><![CDATA[<style>
+.cbx-lnc{--a:#1d4ed8;--a2:#3b82f6;--soft:#eff6ff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;color:var(--ink)}
+.cbx-lnc *{box-sizing:border-box}
+.cbx-lnc .cbx-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.cbx-lnc .cbx-c12{grid-column:span 12}.cbx-lnc .cbx-c6{grid-column:span 6}.cbx-lnc .cbx-c4{grid-column:span 4}.cbx-lnc .cbx-c3{grid-column:span 3}
+@media(max-width:768px){.cbx-lnc .cbx-c6,.cbx-lnc .cbx-c4,.cbx-lnc .cbx-c3{grid-column:span 12}}
+.cbx-lnc .cbx-sec{grid-column:span 12;display:flex;align-items:center;gap:.6rem;margin:.6rem 0 -.2rem;font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--a)}
+.cbx-lnc .cbx-sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.cbx-lnc .cbx-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;box-shadow:0 1px 2px rgba(15,23,42,.05);height:100%}
+.cbx-lnc .cbx-card label.cbx-l{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem;color:var(--ink)}
+.cbx-lnc .cbx-card .cbx-h{font-size:.8rem;color:var(--muted);margin-top:.4rem;line-height:1.35}
+.cbx-lnc .cbx-card .form-control,.cbx-lnc .cbx-card select{border:1px solid #cbd5e1;border-radius:10px;padding:.6rem .8rem;font-size:1rem;width:100%;background-color:#fff;height:auto}
+.cbx-lnc .cbx-card .form-control:focus,.cbx-lnc .cbx-card select:focus{border-color:var(--a);box-shadow:0 0 0 .2rem #1d4ed833;outline:0}
+.cbx-lnc .cbx-card .form-check{display:flex;align-items:center;gap:.55rem;margin:.25rem 0;padding-left:0}
+.cbx-lnc .cbx-card .form-check-input{float:none;margin:0;width:1.15rem;height:1.15rem;accent-color:var(--a);flex:0 0 auto}
+.cbx-lnc .cbx-card textarea.form-control{min-height:90px}
+.cbx-lnc .cbx-card .radio,.cbx-lnc .cbx-card .checkbox{margin:0}
+.cbx-lnc .cbx-card .radgroup{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem}
+.cbx-lnc .cbx-card div[style*="float"]{float:none!important}
+.cbx-lnc .cbx-card input[data-type=yesno]{width:1.45rem;height:1.45rem;margin:0}
+.cbx-lnc .cbx-card label.radio,.cbx-lnc .cbx-card label.form-check-label{margin:0;font-weight:500;cursor:pointer}
+.cb_bootstrap .btcalctoolbar{float:none!important;width:100%!important;margin:1.4rem 0 1.6rem!important;text-align:center;padding:0}
+.cb_bootstrap .row-fluid{width:100%}
+.cb_bootstrap .btcalctoolbar input.btn.btn-primary{background:linear-gradient(135deg,#1d4ed8,#3b82f6);border:0;color:#fff;font-weight:700;font-size:1.05rem;padding:.8rem 2.4rem;border-radius:999px;box-shadow:0 6px 16px #1d4ed844;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.cb_bootstrap .btcalctoolbar input.btn.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px #1d4ed855}
+.cb_bootstrap .btcalctoolbar input.btn.btn-primary:focus-visible{outline:3px solid #1d4ed866;outline-offset:2px}
+.cbx-lnc-res{--a:#1d4ed8;--a2:#3b82f6;--soft:#eff6ff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;color:var(--ink)}
+.cbx-lnc-res .cbx-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:1rem}
+.cbx-lnc-res .cbx-hero-card{position:relative;overflow:hidden;color:#fff;border-radius:16px;padding:1.4rem 1.5rem;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 8px 20px #1d4ed833}
+.cbx-lnc-res .cbx-hero-card:nth-child(2){background:linear-gradient(135deg,#0f172a,#334155);box-shadow:0 8px 20px rgba(15,23,42,.25)}
+.cbx-lnc-res .cbx-hero-card:nth-child(3){background:linear-gradient(135deg,var(--a2),var(--a))}
+.cbx-lnc-res .cbx-hero-card .cbx-ic{font-size:1.35rem;opacity:.9;margin-bottom:.6rem}
+.cbx-lnc-res .cbx-hero-card .cbx-lab{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;opacity:.92;font-weight:600}
+.cbx-lnc-res .cbx-hero-card .cbx-val{font-size:2.35rem;font-weight:800;line-height:1.15;margin:.2rem 0 .3rem;letter-spacing:-.01em}
+.cbx-lnc-res .cbx-hero-card .cbx-sub{font-size:.88rem;opacity:.92}
+.cbx-lnc-res .cbx-hero-card:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.cbx-lnc-res .cbx-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem;margin-bottom:1rem}
+.cbx-lnc-res .cbx-metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.cbx-lnc-res .cbx-metric .cbx-ic{color:var(--a);font-size:1.15rem;margin-bottom:.45rem}
+.cbx-lnc-res .cbx-metric .cbx-lab{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cbx-lnc-res .cbx-metric .cbx-val{font-size:1.45rem;font-weight:800;margin-top:.15rem;line-height:1.2}
+.cbx-lnc-res .cbx-panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.25rem;margin-bottom:1rem}
+.cbx-lnc-res .cbx-panel h4{font-size:.95rem;font-weight:700;margin:0 0 .7rem;color:var(--a)}
+.cbx-lnc-res .cbx-bar{height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;position:relative}
+.cbx-lnc-res .cbx-bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--a2),var(--a))}
+.cbx-lnc-res .cbx-row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.cbx-lnc-res .cbx-row:last-child{border-bottom:0}
+.cbx-lnc-res .cbx-row b{font-weight:700}
+.cbx-lnc-res .cbx-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cbx-lnc-res .cbx-table th{text-align:left;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:.5rem .6rem;border-bottom:2px solid var(--line)}
+.cbx-lnc-res .cbx-table td{padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+.cbx-lnc-res .cbx-table .r{text-align:right}
+.cbx-lnc-res .cbx-gaugewrap{position:relative;padding-top:8px}
+.cbx-lnc-res .cbx-gauge{display:flex;height:14px;border-radius:999px;overflow:hidden}
+.cbx-lnc-res .cbx-gauge i{display:block;height:100%}
+.cbx-lnc-res .cbx-pin{position:absolute;top:0;width:5px;height:30px;background:#0f172a;border-radius:3px;transform:translateX(-50%);box-shadow:0 0 0 2px #fff}
+.cbx-lnc-res .cbx-ticks{position:relative;height:1.3rem;margin:.4rem 12px 0;font-size:.78rem;color:var(--muted)}
+.cbx-lnc-res .cbx-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cbx-lnc-res .cbx-chart{display:flex;align-items:flex-end;gap:3px;height:190px;padding-top:6px;border-bottom:2px solid var(--line)}
+.cbx-lnc-res .cbx-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.cbx-lnc-res .cbx-col .sa{background:var(--a)}
+.cbx-lnc-res .cbx-col .sb{background:var(--a2);border-radius:4px 4px 0 0}
+.cbx-lnc-res .cbx-xl{display:flex;gap:3px;font-size:.7rem;color:var(--muted);margin-top:.3rem}
+.cbx-lnc-res .cbx-xl span{flex:1;text-align:center;min-width:0;overflow:visible;white-space:nowrap}
+.cbx-lnc-res .cbx-legend{display:flex;gap:1.2rem;font-size:.82rem;color:var(--muted);margin-top:.7rem;flex-wrap:wrap}
+.cbx-lnc-res .cbx-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:.4rem;vertical-align:-1px}
+.cbx-lnc-res .cbx-note{font-size:.85rem;color:var(--muted);border-top:1px dashed #cbd5e1;padding-top:.8rem;margin:.4rem 0 0}
+.cbx-lnc-res .cbx-badge{display:inline-block;border-radius:999px;padding:.2rem .7rem;font-size:.78rem;font-weight:700;background:var(--soft);color:var(--a);border:1px solid var(--a)}
+</style>
+<div class="cbx-lnc"><div class="cbx-grid">
+<div class="cbx-sec">Your loan</div>
+<div class="cbx-c4"><div class="cbx-card"><label class="cbx-l">Loan amount ($)</label>##amount##<div class="cbx-h">The amount you borrow.</div></div></div>
+<div class="cbx-c4"><div class="cbx-card"><label class="cbx-l">Annual interest rate (%)</label>##rate##<div class="cbx-h">Fixed for the whole term.</div></div></div>
+<div class="cbx-c4"><div class="cbx-card"><label class="cbx-l">Term (years)</label>##years##<div class="cbx-h">From 1 to 30 years.</div></div></div>
+</div></div><style>.cbchart{max-width:100%;overflow-x:auto}@media(max-width:480px){.cbchart-table{font-size:.78rem}.cbchart-table th,.cbchart-table td{padding:3px 5px!important}}</style>]]></layout>
+                    <exitlayout><![CDATA[<div class="cbx-lnc-res">
+<p style="margin:0 0 .8rem"><span class="cbx-badge">Powered by an Excel workbook</span></p>
+<div class="cbx-hero">
+<div class="cbx-hero-card"><div class="cbx-ic"><i class="fa fa-money-bill-wave" aria-hidden="true"></i></div><div class="cbx-lab">Monthly payment</div><div class="cbx-val">$##payment##</div><div class="cbx-sub">Same amount every month</div></div>
+<div class="cbx-hero-card"><div class="cbx-ic"><i class="fa fa-percent" aria-hidden="true"></i></div><div class="cbx-lab">Total interest</div><div class="cbx-val">$##total_interest##</div><div class="cbx-sub">##interest_share##% of everything you repay</div></div>
+</div>
+<div class="cbx-metrics">
+<div class="cbx-metric"><div class="cbx-ic"><i class="fa fa-coins" aria-hidden="true"></i></div><div class="cbx-lab">Total repaid</div><div class="cbx-val">$##total_paid##</div></div>
+</div>
+<div class="cbx-panel" style="background:#fff"><h4>What is left to pay</h4>##chart_balance##</div><div class="cbx-panel" style="background:#fff"><h4>Principal and interest paid each year</h4>##chart_split##</div>
+<p class="cbx-note">Every figure and both charts come from the downloadable Excel workbook.</p>
+</div>]]></exitlayout>
+                    <js_functions><![CDATA[]]></js_functions>
+                    <js_pre_calc_button><![CDATA[]]></js_pre_calc_button>
+                    <js_reset_button><![CDATA[]]></js_reset_button>
+                    <js_post_calc_button><![CDATA[]]></js_post_calc_button>
+                    <js_event_code><![CDATA[]]></js_event_code>
+                    <import_bootstrap><![CDATA[1]]></import_bootstrap>
+                    <import_jquery><![CDATA[1]]></import_jquery>
+                    <datasave><![CDATA[-1]]></datasave>
+                    <calculate_button_text><![CDATA[Calculate loan]]></calculate_button_text>
+                    <include_input><![CDATA[0]]></include_input>
+                    <include_result><![CDATA[1]]></include_result>
+                    <mail_subject><![CDATA[]]></mail_subject>
+                    <calc_on_init><![CDATA[1]]></calc_on_init>
+                    <layout_position><![CDATA[0]]></layout_position>
+                    <form_layout_width><![CDATA[100%]]></form_layout_width>
+                    <sendemailcc><![CDATA[]]></sendemailcc>
+                    <sendemailbcc><![CDATA[]]></sendemailbcc>
+                    <mc_api><![CDATA[]]></mc_api>
+                    <mc_email><![CDATA[]]></mc_email>
+                    <mc_list><![CDATA[]]></mc_list>
+                    <mc_apply><![CDATA[0]]></mc_apply>
+                    <mc_email_name><![CDATA[]]></mc_email_name>
+                    <mc_email_lastname><![CDATA[]]></mc_email_lastname>
+                    <sectionaddposition><![CDATA[0]]></sectionaddposition>
+                    <precalcprintpdf><![CDATA[]]></precalcprintpdf>
+                    <poscalcprintpdf><![CDATA[]]></poscalcprintpdf>
+                    <include_input_pdf><![CDATA[0]]></include_input_pdf>
+                    <include_result_pdf><![CDATA[0]]></include_result_pdf>
+                    <emailaddpdf><![CDATA[0]]></emailaddpdf>
+                    <sectionposition><![CDATA[0]]></sectionposition>
+                    <emailfile><![CDATA[]]></emailfile>
+                    <save_pdf_folder><![CDATA[/media/com_calcbuilder]]></save_pdf_folder>
+            </utility> <fields>
+                    <field>
+                                <id><![CDATA[110]]></id>
+                                    <class><![CDATA[]]></class>
+                                    <mandatory><![CDATA[0]]></mandatory>
+                                    <idobj><![CDATA[22]]></idobj>
+                                    <type><![CDATA[0]]></type>
+                                    <decimal><![CDATA[0]]></decimal>
+                                    <order><![CDATA[0]]></order>
+                                    <css><![CDATA[]]></css>
+                                    <var><![CDATA[amount]]></var>
+                                    <name><![CDATA[Loan amount]]></name>
+                                    <limit0><![CDATA[]]></limit0>
+                                    <limit1><![CDATA[]]></limit1>
+                                    <placeholder><![CDATA[]]></placeholder>
+                                    <mask><![CDATA[]]></mask>
+                                    <combodependantfield><![CDATA[]]></combodependantfield>
+                                    <multivalue><![CDATA[]]></multivalue>
+                                    <defaulttext><![CDATA[180000]]></defaulttext>
+                                    <sqltext><![CDATA[]]></sqltext>
+                                    <combodependantsql><![CDATA[]]></combodependantsql>
+                                    <inlineevent><![CDATA[0]]></inlineevent>
+                                    <sqlhost><![CDATA[]]></sqlhost>
+                                    <sqldb><![CDATA[]]></sqldb>
+                                    <sqluser><![CDATA[]]></sqluser>
+                                    <sqlpass><![CDATA[]]></sqlpass>
+                                    <combodependanthost><![CDATA[]]></combodependanthost>
+                                    <combodependantdb><![CDATA[]]></combodependantdb>
+                                    <combodependantuser><![CDATA[]]></combodependantuser>
+                                    <combodependantpass><![CDATA[]]></combodependantpass>
+                                <multivalues>
+                                </multivalues> </field>
+                            <field>
+                                <id><![CDATA[111]]></id>
+                                    <class><![CDATA[]]></class>
+                                    <mandatory><![CDATA[0]]></mandatory>
+                                    <idobj><![CDATA[22]]></idobj>
+                                    <type><![CDATA[0]]></type>
+                                    <decimal><![CDATA[2]]></decimal>
+                                    <order><![CDATA[1]]></order>
+                                    <css><![CDATA[]]></css>
+                                    <var><![CDATA[rate]]></var>
+                                    <name><![CDATA[Annual interest rate]]></name>
+                                    <limit0><![CDATA[]]></limit0>
+                                    <limit1><![CDATA[]]></limit1>
+                                    <placeholder><![CDATA[]]></placeholder>
+                                    <mask><![CDATA[]]></mask>
+                                    <combodependantfield><![CDATA[]]></combodependantfield>
+                                    <multivalue><![CDATA[]]></multivalue>
+                                    <defaulttext><![CDATA[4.5]]></defaulttext>
+                                    <sqltext><![CDATA[]]></sqltext>
+                                    <combodependantsql><![CDATA[]]></combodependantsql>
+                                    <inlineevent><![CDATA[0]]></inlineevent>
+                                    <sqlhost><![CDATA[]]></sqlhost>
+                                    <sqldb><![CDATA[]]></sqldb>
+                                    <sqluser><![CDATA[]]></sqluser>
+                                    <sqlpass><![CDATA[]]></sqlpass>
+                                    <combodependanthost><![CDATA[]]></combodependanthost>
+                                    <combodependantdb><![CDATA[]]></combodependantdb>
+                                    <combodependantuser><![CDATA[]]></combodependantuser>
+                                    <combodependantpass><![CDATA[]]></combodependantpass>
+                                <multivalues>
+                                </multivalues> </field>
+                            <field>
+                                <id><![CDATA[112]]></id>
+                                    <class><![CDATA[]]></class>
+                                    <mandatory><![CDATA[0]]></mandatory>
+                                    <idobj><![CDATA[22]]></idobj>
+                                    <type><![CDATA[0]]></type>
+                                    <decimal><![CDATA[0]]></decimal>
+                                    <order><![CDATA[2]]></order>
+                                    <css><![CDATA[]]></css>
+                                    <var><![CDATA[years]]></var>
+                                    <name><![CDATA[Term in years]]></name>
+                                    <limit0><![CDATA[]]></limit0>
+                                    <limit1><![CDATA[]]></limit1>
+                                    <placeholder><![CDATA[]]></placeholder>
+                                    <mask><![CDATA[]]></mask>
+                                    <combodependantfield><![CDATA[]]></combodependantfield>
+                                    <multivalue><![CDATA[]]></multivalue>
+                                    <defaulttext><![CDATA[20]]></defaulttext>
+                                    <sqltext><![CDATA[]]></sqltext>
+                                    <combodependantsql><![CDATA[]]></combodependantsql>
+                                    <inlineevent><![CDATA[0]]></inlineevent>
+                                    <sqlhost><![CDATA[]]></sqlhost>
+                                    <sqldb><![CDATA[]]></sqldb>
+                                    <sqluser><![CDATA[]]></sqluser>
+                                    <sqlpass><![CDATA[]]></sqlpass>
+                                    <combodependanthost><![CDATA[]]></combodependanthost>
+                                    <combodependantdb><![CDATA[]]></combodependantdb>
+                                    <combodependantuser><![CDATA[]]></combodependantuser>
+                                    <combodependantpass><![CDATA[]]></combodependantpass>
+                                <multivalues>
+                                </multivalues> </field>
+                    </fields> <matrices>
+            </matrices> <sections>
+            </sections>
+                <excel>
+                        <id><![CDATA[9]]></id>
+                            <idobj><![CDATA[22]]></idobj>
+                            <excelfile><![CDATA[2341_loan_repayment_chart_model.xlsx]]></excelfile>
+                            <excelexec><![CDATA[0]]></excelexec>
+                            <cache><![CDATA[0]]></cache>
+                            <htmloutput><![CDATA[0]]></htmloutput>
+                            <pdfoutput><![CDATA[0]]></pdfoutput>
+                            <htmloutputpage><![CDATA[0]]></htmloutputpage>
+                            <pdfoutputpage><![CDATA[0]]></pdfoutputpage>
+                            <exceloutput><![CDATA[0]]></exceloutput>
+                            <locale><![CDATA[en_uk]]></locale>
+                                    <excelfile_name><![CDATA[2341_loan_repayment_chart_model.xlsx]]></excelfile_name>
+                <excelfile_data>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</excelfile_data>
+                </excel>
+        <excelmapping>
+                            <mapping>
+                                        <id><![CDATA[128]]></id>
+                                            <idexcel><![CDATA[9]]></idexcel>
+                                            <type><![CDATA[0]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B3]]></cell>
+                                            <phpvar><![CDATA[amount]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[129]]></id>
+                                            <idexcel><![CDATA[9]]></idexcel>
+                                            <type><![CDATA[0]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B4]]></cell>
+                                            <phpvar><![CDATA[rate]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[130]]></id>
+                                            <idexcel><![CDATA[9]]></idexcel>
+                                            <type><![CDATA[0]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B5]]></cell>
+                                            <phpvar><![CDATA[years]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[131]]></id>
+                                            <idexcel><![CDATA[9]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B7]]></cell>
+                                            <phpvar><![CDATA[payment]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[132]]></id>
+                                            <idexcel><![CDATA[9]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B8]]></cell>
+                                            <phpvar><![CDATA[total_paid]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[133]]></id>
+                                            <idexcel><![CDATA[9]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B9]]></cell>
+                                            <phpvar><![CDATA[total_interest]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[134]]></id>
+                                            <idexcel><![CDATA[9]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B10]]></cell>
+                                            <phpvar><![CDATA[interest_share]]></phpvar>
+                                    </mapping>
+                        </excelmapping>
+                        <charts>
+                            <chart>
+                                                                                                    <ord><![CDATA[0]]></ord>
+                                                                <name><![CDATA[balance]]></name>
+                                                                <title><![CDATA[Balance left at the end of each year ($)]]></title>
+                                                                <type><![CDATA[line]]></type>
+                                                                <stacked><![CDATA[0]]></stacked>
+                                                                <show_table><![CDATA[0]]></show_table>
+                                                                <source><![CDATA[excel]]></source>
+                                                                <labels><![CDATA[Loan!A14:A43]]></labels>
+                                                                <series><![CDATA[[{"name":"Balance left","ref":"Loan!D14:D43","color":"#1d4ed8"}]]]></series>
+                                    </chart>
+                                <chart>
+                                                                                                    <ord><![CDATA[1]]></ord>
+                                                                <name><![CDATA[split]]></name>
+                                                                <title><![CDATA[Yearly payments ($)]]></title>
+                                                                <type><![CDATA[bar]]></type>
+                                                                <stacked><![CDATA[1]]></stacked>
+                                                                <show_table><![CDATA[0]]></show_table>
+                                                                <source><![CDATA[excel]]></source>
+                                                                <labels><![CDATA[Loan!A14:A43]]></labels>
+                                                                <series><![CDATA[[{"name":"Principal","ref":"Loan!B14:B43","color":"#1d4ed8"},{"name":"Interest","ref":"Loan!C14:C43","color":"#eda100"}]]]></series>
+                                    </chart>
+                        </charts>
+        </calculator>

@@ -34,17 +34,22 @@ Each example folder has its own README with the details and a link to the live i
 ## Examples
 
 <!-- EXAMPLES:START -->
-### Calc Builder (`CB/`) – 16 examples
+### Calc Builder (`CB/`) – 21 examples
 
 | Example | Description | Live demo |
 |---|---|---|
+| [Appliance Energy Cost Ranking](CB/appliance-energy-cost-ranking/) | Yearly electricity cost per appliance, ranked in a horizontal bar chart with its data table. | [demo](https://demo.moonsoft.es/appliance-energy-cost-ranking) |
 | [BMI & Healthy Weight Range](CB/bmi-healthy-weight-range/) | A clean BMI calculator with metric/imperial units, a colour-coded scale gauge and your personal healthy weight window. | [demo](https://demo.moonsoft.es/bmi-healthy-weight-range) |
 | [Break-even Analysis](CB/break-even-analysis/) | Find how many units you must sell to cover your costs, what your margin of safety is and what profit your expected sales leave, with a revenue-versus-cost chart. | [demo](https://demo.moonsoft.es/break-even-analysis) |
+| [Cash Flow Forecast Dashboard](CB/cash-flow-forecast-dashboard/) (Excel) | 12-month forecast from a two-sheet Excel model with three charts. | [demo](https://demo.moonsoft.es/cash-flow-forecast-dashboard) |
 | [Daily Calorie & Macro Planner](CB/daily-calorie-macro-planner/) | Estimate your daily calories with the Mifflin-St Jeor equation, adjust them for weight loss, maintenance or gain and see a protein, carbohydrate and fat split in grams. | [demo](https://demo.moonsoft.es/daily-calorie-macro-planner) |
 | [Date Difference & Countdown](CB/date-difference-countdown/) | Pick two dates and get the exact number of days, weeks and days, calendar months and days and the working days in between, with a countdown-style breakdown. | [demo](https://demo.moonsoft.es/date-difference-countdown) |
+| [Electric vs Petrol Car Cost](CB/electric-vs-petrol-car-cost/) | Total cost of ownership: break-even line, stacked cost breakdown, CO2 chart and PDF report. | [demo](https://demo.moonsoft.es/electric-vs-petrol-car-cost) |
 | [Event Catering Estimator](CB/event-catering-estimator/) (Excel) | Excel-powered catering budget: menu price per head, open bar, staffing, venue fee, service uplift and VAT, with a cost breakdown and cost per guest. | [demo](https://demo.moonsoft.es/event-catering-estimator) |
 | [Flooring Material Estimator](CB/flooring-material-estimator/) (Excel) | Excel-powered flooring estimator: enter the room size, floor type and layout to get packs to order, total cost and a price comparison of every floor type. | [demo](https://demo.moonsoft.es/flooring-material-estimator) |
+| [Loan Repayment Charts](CB/loan-repayment-charts/) (Excel) | Excel-powered loan: balance curve and yearly principal vs interest, without PHP. | [demo](https://demo.moonsoft.es/loan-repayment-charts) |
 | [Marketing Campaign ROI](CB/marketing-campaign-roi/) | Turn an ad budget, a cost per click and a conversion rate into clicks, orders, revenue, profit, ROI, ROAS and cost per acquisition, with a funnel and a revenue-split bar. | [demo](https://demo.moonsoft.es/marketing-campaign-roi) |
+| [Monthly Budget Breakdown](CB/monthly-budget-breakdown/) | Where your income goes, drawn as a doughnut chart. | [demo](https://demo.moonsoft.es/monthly-budget-breakdown) |
 | [Paint & Wall Coverage Estimator](CB/paint-wall-coverage-estimator/) | Work out the paintable area of a room, the litres of paint including waste, the cheapest tin combination and the total cost for four finishes. | [demo](https://demo.moonsoft.es/paint-wall-coverage-estimator) |
 | [Rental Property Yield](CB/rental-property-yield/) | Gross yield, net yield (cap rate), mortgage payment, monthly cash flow and cash-on-cash return for a buy-to-let, with a breakdown of where the rent goes. | [demo](https://demo.moonsoft.es/rental-property-yield) |
 | [Retirement Savings Planner](CB/retirement-savings-planner/) | Project a retirement nest egg from current savings and monthly contributions, adjust it for inflation and see whether the 4% rule can fund your target income. | [demo](https://demo.moonsoft.es/retirement-savings-planner) |

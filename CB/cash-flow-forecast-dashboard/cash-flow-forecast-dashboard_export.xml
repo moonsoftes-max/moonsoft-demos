@@ -1,0 +1,444 @@
+<calculator> <utility>
+            <id><![CDATA[23]]></id>
+                    <layout_preference><![CDATA[0]]></layout_preference>
+                    <reset_button><![CDATA[0]]></reset_button>
+                    <info_img><![CDATA[0]]></info_img>
+                    <pdf_orientation><![CDATA[0]]></pdf_orientation>
+                    <front_email><![CDATA[0]]></front_email>
+                    <front_excel><![CDATA[0]]></front_excel>
+                    <front_pdf><![CDATA[0]]></front_pdf>
+                    <calculateonfly><![CDATA[0]]></calculateonfly>
+                    <resultpopup><![CDATA[0]]></resultpopup>
+                    <up_prefix><![CDATA[0]]></up_prefix>
+                    <vm_product_type><![CDATA[0]]></vm_product_type>
+                    <up_maxuploadfiles><![CDATA[100]]></up_maxuploadfiles>
+                    <up_filesize><![CDATA[8]]></up_filesize>
+                    <popupwidth><![CDATA[250]]></popupwidth>
+                    <name><![CDATA[Cash Flow Forecast Dashboard]]></name>
+                    <thousand_number_format><![CDATA[,]]></thousand_number_format>
+                    <decimal_number_format><![CDATA[.]]></decimal_number_format>
+                    <date_frontend_format><![CDATA[%d-%m-%Y]]></date_frontend_format>
+                    <sendemailform><![CDATA[]]></sendemailform>
+                    <up_extensions><![CDATA[]]></up_extensions>
+                    <up_mimetypes><![CDATA[]]></up_mimetypes>
+                    <up_folder><![CDATA[]]></up_folder>
+                    <info><![CDATA[]]></info>
+                    <code><![CDATA[// All the maths lives in the workbook (sheets Summary and Forecast).
+]]></code>
+                    <preformhtml><![CDATA[]]></preformhtml>
+                    <precalcprint><![CDATA[]]></precalcprint>
+                    <poscalcprint><![CDATA[]]></poscalcprint>
+                    <layout><![CDATA[<style>
+.cbx-csh{--a:#15803d;--a2:#4ade80;--soft:#f0fdf4;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;color:var(--ink)}
+.cbx-csh *{box-sizing:border-box}
+.cbx-csh .cbx-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:1rem}
+.cbx-csh .cbx-c12{grid-column:span 12}.cbx-csh .cbx-c6{grid-column:span 6}.cbx-csh .cbx-c4{grid-column:span 4}.cbx-csh .cbx-c3{grid-column:span 3}
+@media(max-width:768px){.cbx-csh .cbx-c6,.cbx-csh .cbx-c4,.cbx-csh .cbx-c3{grid-column:span 12}}
+.cbx-csh .cbx-sec{grid-column:span 12;display:flex;align-items:center;gap:.6rem;margin:.6rem 0 -.2rem;font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--a)}
+.cbx-csh .cbx-sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.cbx-csh .cbx-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem;box-shadow:0 1px 2px rgba(15,23,42,.05);height:100%}
+.cbx-csh .cbx-card label.cbx-l{display:block;font-weight:600;font-size:.92rem;margin-bottom:.4rem;color:var(--ink)}
+.cbx-csh .cbx-card .cbx-h{font-size:.8rem;color:var(--muted);margin-top:.4rem;line-height:1.35}
+.cbx-csh .cbx-card .form-control,.cbx-csh .cbx-card select{border:1px solid #cbd5e1;border-radius:10px;padding:.6rem .8rem;font-size:1rem;width:100%;background-color:#fff;height:auto}
+.cbx-csh .cbx-card .form-control:focus,.cbx-csh .cbx-card select:focus{border-color:var(--a);box-shadow:0 0 0 .2rem #15803d33;outline:0}
+.cbx-csh .cbx-card .form-check{display:flex;align-items:center;gap:.55rem;margin:.25rem 0;padding-left:0}
+.cbx-csh .cbx-card .form-check-input{float:none;margin:0;width:1.15rem;height:1.15rem;accent-color:var(--a);flex:0 0 auto}
+.cbx-csh .cbx-card textarea.form-control{min-height:90px}
+.cbx-csh .cbx-card .radio,.cbx-csh .cbx-card .checkbox{margin:0}
+.cbx-csh .cbx-card .radgroup{display:flex;flex-wrap:wrap;gap:.35rem 1.6rem}
+.cbx-csh .cbx-card div[style*="float"]{float:none!important}
+.cbx-csh .cbx-card input[data-type=yesno]{width:1.45rem;height:1.45rem;margin:0}
+.cbx-csh .cbx-card label.radio,.cbx-csh .cbx-card label.form-check-label{margin:0;font-weight:500;cursor:pointer}
+.cb_bootstrap .btcalctoolbar{float:none!important;width:100%!important;margin:1.4rem 0 1.6rem!important;text-align:center;padding:0}
+.cb_bootstrap .row-fluid{width:100%}
+.cb_bootstrap .btcalctoolbar input.btn.btn-primary{background:linear-gradient(135deg,#15803d,#4ade80);border:0;color:#fff;font-weight:700;font-size:1.05rem;padding:.8rem 2.4rem;border-radius:999px;box-shadow:0 6px 16px #15803d44;transition:transform .15s,box-shadow .15s;cursor:pointer}
+.cb_bootstrap .btcalctoolbar input.btn.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 22px #15803d55}
+.cb_bootstrap .btcalctoolbar input.btn.btn-primary:focus-visible{outline:3px solid #15803d66;outline-offset:2px}
+.cbx-csh-res{--a:#15803d;--a2:#4ade80;--soft:#f0fdf4;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;color:var(--ink)}
+.cbx-csh-res .cbx-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:1rem}
+.cbx-csh-res .cbx-hero-card{position:relative;overflow:hidden;color:#fff;border-radius:16px;padding:1.4rem 1.5rem;background:linear-gradient(135deg,var(--a),var(--a2));box-shadow:0 8px 20px #15803d33}
+.cbx-csh-res .cbx-hero-card:nth-child(2){background:linear-gradient(135deg,#0f172a,#334155);box-shadow:0 8px 20px rgba(15,23,42,.25)}
+.cbx-csh-res .cbx-hero-card:nth-child(3){background:linear-gradient(135deg,var(--a2),var(--a))}
+.cbx-csh-res .cbx-hero-card .cbx-ic{font-size:1.35rem;opacity:.9;margin-bottom:.6rem}
+.cbx-csh-res .cbx-hero-card .cbx-lab{font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;opacity:.92;font-weight:600}
+.cbx-csh-res .cbx-hero-card .cbx-val{font-size:2.35rem;font-weight:800;line-height:1.15;margin:.2rem 0 .3rem;letter-spacing:-.01em}
+.cbx-csh-res .cbx-hero-card .cbx-sub{font-size:.88rem;opacity:.92}
+.cbx-csh-res .cbx-hero-card:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1)}
+.cbx-csh-res .cbx-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.9rem;margin-bottom:1rem}
+.cbx-csh-res .cbx-metric{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem 1.1rem;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.cbx-csh-res .cbx-metric .cbx-ic{color:var(--a);font-size:1.15rem;margin-bottom:.45rem}
+.cbx-csh-res .cbx-metric .cbx-lab{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.cbx-csh-res .cbx-metric .cbx-val{font-size:1.45rem;font-weight:800;margin-top:.15rem;line-height:1.2}
+.cbx-csh-res .cbx-panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.25rem;margin-bottom:1rem}
+.cbx-csh-res .cbx-panel h4{font-size:.95rem;font-weight:700;margin:0 0 .7rem;color:var(--a)}
+.cbx-csh-res .cbx-bar{height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;position:relative}
+.cbx-csh-res .cbx-bar>span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--a2),var(--a))}
+.cbx-csh-res .cbx-row{display:flex;justify-content:space-between;gap:1rem;padding:.45rem 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+.cbx-csh-res .cbx-row:last-child{border-bottom:0}
+.cbx-csh-res .cbx-row b{font-weight:700}
+.cbx-csh-res .cbx-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.cbx-csh-res .cbx-table th{text-align:left;font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding:.5rem .6rem;border-bottom:2px solid var(--line)}
+.cbx-csh-res .cbx-table td{padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+.cbx-csh-res .cbx-table .r{text-align:right}
+.cbx-csh-res .cbx-gaugewrap{position:relative;padding-top:8px}
+.cbx-csh-res .cbx-gauge{display:flex;height:14px;border-radius:999px;overflow:hidden}
+.cbx-csh-res .cbx-gauge i{display:block;height:100%}
+.cbx-csh-res .cbx-pin{position:absolute;top:0;width:5px;height:30px;background:#0f172a;border-radius:3px;transform:translateX(-50%);box-shadow:0 0 0 2px #fff}
+.cbx-csh-res .cbx-ticks{position:relative;height:1.3rem;margin:.4rem 12px 0;font-size:.78rem;color:var(--muted)}
+.cbx-csh-res .cbx-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cbx-csh-res .cbx-chart{display:flex;align-items:flex-end;gap:3px;height:190px;padding-top:6px;border-bottom:2px solid var(--line)}
+.cbx-csh-res .cbx-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.cbx-csh-res .cbx-col .sa{background:var(--a)}
+.cbx-csh-res .cbx-col .sb{background:var(--a2);border-radius:4px 4px 0 0}
+.cbx-csh-res .cbx-xl{display:flex;gap:3px;font-size:.7rem;color:var(--muted);margin-top:.3rem}
+.cbx-csh-res .cbx-xl span{flex:1;text-align:center;min-width:0;overflow:visible;white-space:nowrap}
+.cbx-csh-res .cbx-legend{display:flex;gap:1.2rem;font-size:.82rem;color:var(--muted);margin-top:.7rem;flex-wrap:wrap}
+.cbx-csh-res .cbx-legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-right:.4rem;vertical-align:-1px}
+.cbx-csh-res .cbx-note{font-size:.85rem;color:var(--muted);border-top:1px dashed #cbd5e1;padding-top:.8rem;margin:.4rem 0 0}
+.cbx-csh-res .cbx-badge{display:inline-block;border-radius:999px;padding:.2rem .7rem;font-size:.78rem;font-weight:700;background:var(--soft);color:var(--a);border:1px solid var(--a)}
+</style>
+<div class="cbx-csh"><div class="cbx-grid">
+<div class="cbx-sec">Starting point</div>
+<div class="cbx-c6"><div class="cbx-card"><label class="cbx-l">Cash in the bank today ($)</label>##cash##<div class="cbx-h">Your opening balance.</div></div></div>
+<div class="cbx-c6"><div class="cbx-card"><label class="cbx-l">Sales in month 1 ($)</label>##sales##<div class="cbx-h">Expected first month revenue.</div></div></div>
+<div class="cbx-sec">Assumptions</div>
+<div class="cbx-c4"><div class="cbx-card"><label class="cbx-l">Monthly sales growth (%)</label>##growth##<div class="cbx-h">It can be negative.</div></div></div>
+<div class="cbx-c4"><div class="cbx-card"><label class="cbx-l">Gross margin (%)</label>##margin##<div class="cbx-h">What is left after the cost of goods.</div></div></div>
+<div class="cbx-c4"><div class="cbx-card"><label class="cbx-l">Fixed costs per month ($)</label>##fixed##<div class="cbx-h">Salaries, rent, tools.</div></div></div>
+</div></div><style>.cbchart{max-width:100%;overflow-x:auto}@media(max-width:480px){.cbchart-table{font-size:.78rem}.cbchart-table th,.cbchart-table td{padding:3px 5px!important}}</style>]]></layout>
+                    <exitlayout><![CDATA[<div class="cbx-csh-res">
+<p style="margin:0 0 .8rem"><span class="cbx-badge">Powered by an Excel workbook</span></p>
+<div class="cbx-hero">
+<div class="cbx-hero-card"><div class="cbx-ic"><i class="fa fa-building-columns" aria-hidden="true"></i></div><div class="cbx-lab">Cash after 12 months</div><div class="cbx-val">$##cash_end##</div><div class="cbx-sub">Lowest balance on the way: $##cash_low##</div></div>
+<div class="cbx-hero-card"><div class="cbx-ic"><i class="fa fa-chart-line" aria-hidden="true"></i></div><div class="cbx-lab">Net result of the year</div><div class="cbx-val">$##net_year##</div><div class="cbx-sub">On sales of $##sales_year##</div></div>
+</div>
+<div class="cbx-metrics">
+<div class="cbx-metric"><div class="cbx-ic"><i class="fa fa-flag-checkered" aria-hidden="true"></i></div><div class="cbx-lab">First profitable month</div><div class="cbx-val">##first_profit##</div></div>
+</div>
+<div class="cbx-panel" style="background:#fff"><h4>Sales against total costs</h4>##chart_pnl##</div><div class="cbx-panel" style="background:#fff"><h4>Cash in the bank</h4>##chart_runway##</div><div class="cbx-panel" style="background:#fff"><h4>Cost structure of the year</h4>##chart_costs##</div>
+<p class="cbx-note">A forecast is only as good as its assumptions. Download the workbook to review every formula.</p>
+</div>]]></exitlayout>
+                    <js_functions><![CDATA[]]></js_functions>
+                    <js_pre_calc_button><![CDATA[]]></js_pre_calc_button>
+                    <js_reset_button><![CDATA[]]></js_reset_button>
+                    <js_post_calc_button><![CDATA[]]></js_post_calc_button>
+                    <js_event_code><![CDATA[]]></js_event_code>
+                    <import_bootstrap><![CDATA[1]]></import_bootstrap>
+                    <import_jquery><![CDATA[1]]></import_jquery>
+                    <datasave><![CDATA[-1]]></datasave>
+                    <calculate_button_text><![CDATA[Forecast 12 months]]></calculate_button_text>
+                    <include_input><![CDATA[0]]></include_input>
+                    <include_result><![CDATA[1]]></include_result>
+                    <mail_subject><![CDATA[]]></mail_subject>
+                    <calc_on_init><![CDATA[1]]></calc_on_init>
+                    <layout_position><![CDATA[0]]></layout_position>
+                    <form_layout_width><![CDATA[100%]]></form_layout_width>
+                    <sendemailcc><![CDATA[]]></sendemailcc>
+                    <sendemailbcc><![CDATA[]]></sendemailbcc>
+                    <mc_api><![CDATA[]]></mc_api>
+                    <mc_email><![CDATA[]]></mc_email>
+                    <mc_list><![CDATA[]]></mc_list>
+                    <mc_apply><![CDATA[0]]></mc_apply>
+                    <mc_email_name><![CDATA[]]></mc_email_name>
+                    <mc_email_lastname><![CDATA[]]></mc_email_lastname>
+                    <sectionaddposition><![CDATA[0]]></sectionaddposition>
+                    <precalcprintpdf><![CDATA[]]></precalcprintpdf>
+                    <poscalcprintpdf><![CDATA[]]></poscalcprintpdf>
+                    <include_input_pdf><![CDATA[0]]></include_input_pdf>
+                    <include_result_pdf><![CDATA[0]]></include_result_pdf>
+                    <emailaddpdf><![CDATA[0]]></emailaddpdf>
+                    <sectionposition><![CDATA[0]]></sectionposition>
+                    <emailfile><![CDATA[]]></emailfile>
+                    <save_pdf_folder><![CDATA[/media/com_calcbuilder]]></save_pdf_folder>
+            </utility> <fields>
+                    <field>
+                                <id><![CDATA[113]]></id>
+                                    <class><![CDATA[]]></class>
+                                    <mandatory><![CDATA[0]]></mandatory>
+                                    <idobj><![CDATA[23]]></idobj>
+                                    <type><![CDATA[0]]></type>
+                                    <decimal><![CDATA[0]]></decimal>
+                                    <order><![CDATA[0]]></order>
+                                    <css><![CDATA[]]></css>
+                                    <var><![CDATA[cash]]></var>
+                                    <name><![CDATA[Cash today]]></name>
+                                    <limit0><![CDATA[]]></limit0>
+                                    <limit1><![CDATA[]]></limit1>
+                                    <placeholder><![CDATA[]]></placeholder>
+                                    <mask><![CDATA[]]></mask>
+                                    <combodependantfield><![CDATA[]]></combodependantfield>
+                                    <multivalue><![CDATA[]]></multivalue>
+                                    <defaulttext><![CDATA[15000]]></defaulttext>
+                                    <sqltext><![CDATA[]]></sqltext>
+                                    <combodependantsql><![CDATA[]]></combodependantsql>
+                                    <inlineevent><![CDATA[0]]></inlineevent>
+                                    <sqlhost><![CDATA[]]></sqlhost>
+                                    <sqldb><![CDATA[]]></sqldb>
+                                    <sqluser><![CDATA[]]></sqluser>
+                                    <sqlpass><![CDATA[]]></sqlpass>
+                                    <combodependanthost><![CDATA[]]></combodependanthost>
+                                    <combodependantdb><![CDATA[]]></combodependantdb>
+                                    <combodependantuser><![CDATA[]]></combodependantuser>
+                                    <combodependantpass><![CDATA[]]></combodependantpass>
+                                <multivalues>
+                                </multivalues> </field>
+                            <field>
+                                <id><![CDATA[114]]></id>
+                                    <class><![CDATA[]]></class>
+                                    <mandatory><![CDATA[0]]></mandatory>
+                                    <idobj><![CDATA[23]]></idobj>
+                                    <type><![CDATA[0]]></type>
+                                    <decimal><![CDATA[0]]></decimal>
+                                    <order><![CDATA[1]]></order>
+                                    <css><![CDATA[]]></css>
+                                    <var><![CDATA[sales]]></var>
+                                    <name><![CDATA[Sales in month 1]]></name>
+                                    <limit0><![CDATA[]]></limit0>
+                                    <limit1><![CDATA[]]></limit1>
+                                    <placeholder><![CDATA[]]></placeholder>
+                                    <mask><![CDATA[]]></mask>
+                                    <combodependantfield><![CDATA[]]></combodependantfield>
+                                    <multivalue><![CDATA[]]></multivalue>
+                                    <defaulttext><![CDATA[12000]]></defaulttext>
+                                    <sqltext><![CDATA[]]></sqltext>
+                                    <combodependantsql><![CDATA[]]></combodependantsql>
+                                    <inlineevent><![CDATA[0]]></inlineevent>
+                                    <sqlhost><![CDATA[]]></sqlhost>
+                                    <sqldb><![CDATA[]]></sqldb>
+                                    <sqluser><![CDATA[]]></sqluser>
+                                    <sqlpass><![CDATA[]]></sqlpass>
+                                    <combodependanthost><![CDATA[]]></combodependanthost>
+                                    <combodependantdb><![CDATA[]]></combodependantdb>
+                                    <combodependantuser><![CDATA[]]></combodependantuser>
+                                    <combodependantpass><![CDATA[]]></combodependantpass>
+                                <multivalues>
+                                </multivalues> </field>
+                            <field>
+                                <id><![CDATA[115]]></id>
+                                    <class><![CDATA[]]></class>
+                                    <mandatory><![CDATA[0]]></mandatory>
+                                    <idobj><![CDATA[23]]></idobj>
+                                    <type><![CDATA[0]]></type>
+                                    <decimal><![CDATA[1]]></decimal>
+                                    <order><![CDATA[2]]></order>
+                                    <css><![CDATA[]]></css>
+                                    <var><![CDATA[growth]]></var>
+                                    <name><![CDATA[Monthly growth]]></name>
+                                    <limit0><![CDATA[]]></limit0>
+                                    <limit1><![CDATA[]]></limit1>
+                                    <placeholder><![CDATA[]]></placeholder>
+                                    <mask><![CDATA[]]></mask>
+                                    <combodependantfield><![CDATA[]]></combodependantfield>
+                                    <multivalue><![CDATA[]]></multivalue>
+                                    <defaulttext><![CDATA[4]]></defaulttext>
+                                    <sqltext><![CDATA[]]></sqltext>
+                                    <combodependantsql><![CDATA[]]></combodependantsql>
+                                    <inlineevent><![CDATA[0]]></inlineevent>
+                                    <sqlhost><![CDATA[]]></sqlhost>
+                                    <sqldb><![CDATA[]]></sqldb>
+                                    <sqluser><![CDATA[]]></sqluser>
+                                    <sqlpass><![CDATA[]]></sqlpass>
+                                    <combodependanthost><![CDATA[]]></combodependanthost>
+                                    <combodependantdb><![CDATA[]]></combodependantdb>
+                                    <combodependantuser><![CDATA[]]></combodependantuser>
+                                    <combodependantpass><![CDATA[]]></combodependantpass>
+                                <multivalues>
+                                </multivalues> </field>
+                            <field>
+                                <id><![CDATA[116]]></id>
+                                    <class><![CDATA[]]></class>
+                                    <mandatory><![CDATA[0]]></mandatory>
+                                    <idobj><![CDATA[23]]></idobj>
+                                    <type><![CDATA[0]]></type>
+                                    <decimal><![CDATA[1]]></decimal>
+                                    <order><![CDATA[3]]></order>
+                                    <css><![CDATA[]]></css>
+                                    <var><![CDATA[margin]]></var>
+                                    <name><![CDATA[Gross margin]]></name>
+                                    <limit0><![CDATA[]]></limit0>
+                                    <limit1><![CDATA[]]></limit1>
+                                    <placeholder><![CDATA[]]></placeholder>
+                                    <mask><![CDATA[]]></mask>
+                                    <combodependantfield><![CDATA[]]></combodependantfield>
+                                    <multivalue><![CDATA[]]></multivalue>
+                                    <defaulttext><![CDATA[55]]></defaulttext>
+                                    <sqltext><![CDATA[]]></sqltext>
+                                    <combodependantsql><![CDATA[]]></combodependantsql>
+                                    <inlineevent><![CDATA[0]]></inlineevent>
+                                    <sqlhost><![CDATA[]]></sqlhost>
+                                    <sqldb><![CDATA[]]></sqldb>
+                                    <sqluser><![CDATA[]]></sqluser>
+                                    <sqlpass><![CDATA[]]></sqlpass>
+                                    <combodependanthost><![CDATA[]]></combodependanthost>
+                                    <combodependantdb><![CDATA[]]></combodependantdb>
+                                    <combodependantuser><![CDATA[]]></combodependantuser>
+                                    <combodependantpass><![CDATA[]]></combodependantpass>
+                                <multivalues>
+                                </multivalues> </field>
+                            <field>
+                                <id><![CDATA[117]]></id>
+                                    <class><![CDATA[]]></class>
+                                    <mandatory><![CDATA[0]]></mandatory>
+                                    <idobj><![CDATA[23]]></idobj>
+                                    <type><![CDATA[0]]></type>
+                                    <decimal><![CDATA[0]]></decimal>
+                                    <order><![CDATA[4]]></order>
+                                    <css><![CDATA[]]></css>
+                                    <var><![CDATA[fixed]]></var>
+                                    <name><![CDATA[Fixed costs]]></name>
+                                    <limit0><![CDATA[]]></limit0>
+                                    <limit1><![CDATA[]]></limit1>
+                                    <placeholder><![CDATA[]]></placeholder>
+                                    <mask><![CDATA[]]></mask>
+                                    <combodependantfield><![CDATA[]]></combodependantfield>
+                                    <multivalue><![CDATA[]]></multivalue>
+                                    <defaulttext><![CDATA[8200]]></defaulttext>
+                                    <sqltext><![CDATA[]]></sqltext>
+                                    <combodependantsql><![CDATA[]]></combodependantsql>
+                                    <inlineevent><![CDATA[0]]></inlineevent>
+                                    <sqlhost><![CDATA[]]></sqlhost>
+                                    <sqldb><![CDATA[]]></sqldb>
+                                    <sqluser><![CDATA[]]></sqluser>
+                                    <sqlpass><![CDATA[]]></sqlpass>
+                                    <combodependanthost><![CDATA[]]></combodependanthost>
+                                    <combodependantdb><![CDATA[]]></combodependantdb>
+                                    <combodependantuser><![CDATA[]]></combodependantuser>
+                                    <combodependantpass><![CDATA[]]></combodependantpass>
+                                <multivalues>
+                                </multivalues> </field>
+                    </fields> <matrices>
+            </matrices> <sections>
+            </sections>
+                <excel>
+                        <id><![CDATA[10]]></id>
+                            <idobj><![CDATA[23]]></idobj>
+                            <excelfile><![CDATA[8590_cash_flow_forecast_model.xlsx]]></excelfile>
+                            <excelexec><![CDATA[0]]></excelexec>
+                            <cache><![CDATA[0]]></cache>
+                            <htmloutput><![CDATA[0]]></htmloutput>
+                            <pdfoutput><![CDATA[0]]></pdfoutput>
+                            <htmloutputpage><![CDATA[0]]></htmloutputpage>
+                            <pdfoutputpage><![CDATA[0]]></pdfoutputpage>
+                            <exceloutput><![CDATA[0]]></exceloutput>
+                            <locale><![CDATA[en_uk]]></locale>
+                                    <excelfile_name><![CDATA[8590_cash_flow_forecast_model.xlsx]]></excelfile_name>
+                <excelfile_data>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</excelfile_data>
+                </excel>
+        <excelmapping>
+                            <mapping>
+                                        <id><![CDATA[135]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[0]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B3]]></cell>
+                                            <phpvar><![CDATA[cash]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[136]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[0]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B4]]></cell>
+                                            <phpvar><![CDATA[sales]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[137]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[0]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B5]]></cell>
+                                            <phpvar><![CDATA[growth]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[138]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[0]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B6]]></cell>
+                                            <phpvar><![CDATA[margin]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[139]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[0]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B7]]></cell>
+                                            <phpvar><![CDATA[fixed]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[140]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B9]]></cell>
+                                            <phpvar><![CDATA[cash_end]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[141]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B10]]></cell>
+                                            <phpvar><![CDATA[sales_year]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[142]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B11]]></cell>
+                                            <phpvar><![CDATA[net_year]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[143]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B12]]></cell>
+                                            <phpvar><![CDATA[cash_low]]></phpvar>
+                                    </mapping>
+                                <mapping>
+                                        <id><![CDATA[144]]></id>
+                                            <idexcel><![CDATA[10]]></idexcel>
+                                            <type><![CDATA[1]]></type>
+                                            <sheet><![CDATA[0]]></sheet>
+                                            <cell><![CDATA[B13]]></cell>
+                                            <phpvar><![CDATA[first_profit]]></phpvar>
+                                    </mapping>
+                        </excelmapping>
+                        <charts>
+                            <chart>
+                                                                                                    <ord><![CDATA[0]]></ord>
+                                                                <name><![CDATA[pnl]]></name>
+                                                                <title><![CDATA[Monthly sales and costs ($)]]></title>
+                                                                <type><![CDATA[bar]]></type>
+                                                                <stacked><![CDATA[0]]></stacked>
+                                                                <show_table><![CDATA[0]]></show_table>
+                                                                <source><![CDATA[excel]]></source>
+                                                                <labels><![CDATA[Forecast!A4:A15]]></labels>
+                                                                <series><![CDATA[[{"name":"Sales","ref":"Forecast!B4:B15","color":"#15803d"},{"name":"Cost of goods","ref":"Forecast!C4:C15","color":"#eda100"},{"name":"Fixed costs","ref":"Forecast!D4:D15","color":"#4a3aa7"}]]]></series>
+                                    </chart>
+                                <chart>
+                                                                                                    <ord><![CDATA[1]]></ord>
+                                                                <name><![CDATA[runway]]></name>
+                                                                <title><![CDATA[Month-end cash balance ($)]]></title>
+                                                                <type><![CDATA[line]]></type>
+                                                                <stacked><![CDATA[0]]></stacked>
+                                                                <show_table><![CDATA[1]]></show_table>
+                                                                <source><![CDATA[excel]]></source>
+                                                                <labels><![CDATA[Forecast!A4:A15]]></labels>
+                                                                <series><![CDATA[[{"name":"Cash balance","ref":"Forecast!F4:F15","color":"#2a78d6"},{"name":"Net cash flow","ref":"Forecast!E4:E15","color":"#eda100"}]]]></series>
+                                    </chart>
+                                <chart>
+                                                                                                    <ord><![CDATA[2]]></ord>
+                                                                <name><![CDATA[costs]]></name>
+                                                                <title><![CDATA[Costs in 12 months ($)]]></title>
+                                                                <type><![CDATA[pie]]></type>
+                                                                <stacked><![CDATA[0]]></stacked>
+                                                                <show_table><![CDATA[0]]></show_table>
+                                                                <source><![CDATA[excel]]></source>
+                                                                <labels><![CDATA[Summary!A17:A18]]></labels>
+                                                                <series><![CDATA[[{"name":"12 months","ref":"Summary!B17:B18","color":""}]]]></series>
+                                    </chart>
+                        </charts>
+        </calculator>
